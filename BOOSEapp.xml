@@ -1,0 +1,442 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BOOSEapp</name>
+    </assembly>
+    <members>
+        <member name="T:BOOSEapp.ArrayDecl">
+            <summary>
+            Command to declare and optionally initialize an array variable.
+            Arrays can store multiple values of the same type.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.Assign">
+            <summary>
+            Command to assign a value to an existing variable.
+            Supports both integer and real types, automatically preserving the variable's type.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.BooleanDecl">
+            <summary>
+            Command to declare and optionally initialize a boolean variable.
+            Supports boolean expressions and logical operations.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.CallMethod">
+            <summary>
+            Command to call a method with arguments.
+            Stores the return value in a variable with the method name.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppCanvas">
+            <summary>
+            Implements a drawing canvas using a Bitmap and Graphics object.
+            Supports basic drawing commands such as moveto, drawto, circle, rectangle, triangle, text, and colour changes.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BOOSEapp.AppCanvas"/> class.
+            </summary>
+            <param name="xsize">Width of the canvas.</param>
+            <param name="ysize">Height of the canvas.</param>
+        </member>
+        <member name="P:BOOSEapp.AppCanvas.Xpos">
+            <summary>
+            Gets or sets the current X position of the pen.
+            </summary>
+        </member>
+        <member name="P:BOOSEapp.AppCanvas.Ypos">
+            <summary>
+            Gets or sets the current Y position of the pen.
+            </summary>
+        </member>
+        <member name="P:BOOSEapp.AppCanvas.PenColour">
+            <summary>
+            Gets or sets the pen color.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.Circle(System.Int32,System.Boolean)">
+            <summary>
+            Draws a circle at the current pen position.
+            </summary>
+            <param name="radius">Radius of the circle.</param>
+            <param name="filled">If true, fills the circle; otherwise, only draws the outline.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.Clear">
+            <summary>
+            Clears the canvas to a white background.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.DrawTo(System.Int32,System.Int32)">
+            <summary>
+            Draws a line from the current position to the specified coordinates.
+            Updates the pen position to the new coordinates.
+            </summary>
+            <param name="x">X coordinate to draw to.</param>
+            <param name="y">Y coordinate to draw to.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.getBitmap">
+            <summary>
+            Returns the bitmap object representing the canvas.
+            </summary>
+            <returns>The <see cref="T:System.Drawing.Bitmap"/> of the canvas.</returns>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.MoveTo(System.Int32,System.Int32)">
+            <summary>
+            Moves the pen to the specified coordinates without drawing.
+            </summary>
+            <param name="x">New X coordinate.</param>
+            <param name="y">New Y coordinate.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.Rect(System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            Draws a rectangle at the current pen position.
+            </summary>
+            <param name="width">Width of the rectangle.</param>
+            <param name="height">Height of the rectangle.</param>
+            <param name="filled">If true, fills the rectangle; otherwise, only draws the outline.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.Reset">
+            <summary>
+            Resets the pen position to the default starting position.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.Set(System.Int32,System.Int32)">
+            <summary>
+            Resizes the canvas bitmap.
+            </summary>
+            <param name="width">New width of the canvas.</param>
+            <param name="height">New height of the canvas.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.SetColour(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Sets the pen colour using RGB values.
+            </summary>
+            <param name="red">Red component (0-255).</param>
+            <param name="green">Green component (0-255).</param>
+            <param name="blue">Blue component (0-255).</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.Tri(System.Int32,System.Int32)">
+            <summary>
+            Draws a triangle at the current pen position.
+            </summary>
+            <param name="width">Base width of the triangle.</param>
+            <param name="height">Height of the triangle.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.WriteText(System.String)">
+            <summary>
+            Draws text at the current pen position.
+            </summary>
+            <param name="text">The text to display.</param>
+        </member>
+        <member name="M:BOOSEapp.AppCanvas.GetBitmap">
+            <summary>
+            Gets the canvas bitmap for rendering to the UI.
+            </summary>
+            <returns>The bitmap containing all drawn elements.</returns>
+        </member>
+        <member name="T:BOOSEapp.AppCircle">
+            <summary>
+            Represents the Circle command in the BOOSE drawing system.
+            Draws a circle at the current pen position with the specified radius.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCircle.Execute">
+            <summary>
+            Executes the circle command.
+            Draws the circle on the canvas.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCircle.CheckParameters(System.String[])">
+            <summary>
+            Validates and stores the parameters for the Circle command.
+            Expected format: Circle Radius
+            </summary>
+            <param name="parameters">An array containing Radius value.</param>
+            <exception cref="T:System.ArgumentException">
+            Thrown when the number of parameters is incorrect or when values are not integers.
+            </exception>
+        </member>
+        <member name="T:BOOSEapp.AppCommandFactory">
+            <summary>
+            Factory class for creating BOOSE commands.
+            Implements the Factory Design Pattern for command creation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCommandFactory.MakeCommand(System.String)">
+            <summary>
+            Creates a command instance based on the command name.
+            </summary>
+            <param name="name">The name of the command to create.</param>
+            <returns>A new instance of the requested command.</returns>
+            <exception cref="T:System.ArgumentException">Thrown when the command name is unknown.</exception>
+        </member>
+        <member name="T:BOOSEapp.AppDrawto">
+            <summary>
+            Represents the DrawTo command.
+            Draws a line from current position to new coordinates.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.ForCommand">
+            <summary>
+            Command to implement for loops.
+            Supports positive and negative step values.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.ICanvasCommand">
+            <summary>
+            Interface for commands that interact with the canvas.
+            Extends ICommand with canvas-specific functionality.
+            </summary>
+        </member>
+        <member name="P:BOOSEapp.ICanvasCommand.Canvas">
+            <summary>
+            Gets or sets the canvas instance for drawing operations.
+            Canvas must be set before Execute() is called.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppICommand">
+            <summary>
+            Interface for all BOOSE commands.
+            Provides a contract for command execution and parameter validation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppICommand.Execute">
+            <summary>
+            Executes the command.
+            CheckParameters must be called before Execute().
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppICommand.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters before execution.
+            </summary>
+            <param name="parameters">Array of parameter strings to validate.</param>
+            <exception cref="T:System.ArgumentException">Thrown when parameters are invalid.</exception>
+        </member>
+        <member name="P:BOOSEapp.AppICommand.Parameters">
+            <summary>
+            Gets or sets the parameters for the command.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.IfCommand">
+            <summary>
+            Command to implement if-else conditional statements.
+            Supports nested if statements and boolean condition evaluation.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppMethodDecl">
+            <summary>
+            Command to declare a method with parameters and return value.
+            Methods can be called and return values that can be used in expressions.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.MethodStore">
+            <summary>
+            Singleton store for method definitions.
+            Stores method names, parameters, return types, and body commands.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.MethodDefinition">
+            <summary>
+            Represents a method definition with its body and parameters.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppMoveto">
+            <summary>
+            Represents the MoveTo command.
+            Moves the pen to new coordinates without drawing.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.Peek">
+            <summary>
+            Command to get a value from an array at a specific index and assign it to a variable (peek operation).
+            Supports both integer and real arrays.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppPenColour">
+            <summary>
+            Command to set the pen colour for drawing operations.
+            Supports variable resolution for red, green, and blue colour components.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.RealDecl">
+            <summary>
+            Command to declare and optionally initialize a real (double) variable.
+            Supports expression evaluation for initialization.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppRect">
+            <summary>
+            Represents the Rect command in the BOOSE drawing system.
+            Draws a rectangle at the current pen position with specified width and height.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppRect.Execute">
+            <summary>
+            Executes the Rect command.
+            Draws the rectangle on the canvas.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppRect.CheckParameters(System.String[])">
+            <summary>
+            Validates and stores the parameters for the Rect command.
+            Expected format: Rect Width, Height
+            </summary>
+            <param name="parameters">An array containing Width and Height values.</param>
+            <exception cref="T:System.ArgumentException">
+            Thrown when the number of parameters is incorrect.
+            </exception>
+        </member>
+        <member name="M:BOOSEapp.AppVariables.Clear">
+            <summary>
+            Clears all variables from storage.
+            Useful for testing and resetting program state.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppWhileCommand">
+            <summary>
+            Command to implement while loops.
+            Executes a block of commands while a condition is true.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppWriteText">
+            <summary>
+            Command to write text on the canvas at the current position.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.IntDecl">
+            <summary>
+            Command to declare and optionally initialize an integer variable.
+            Supports expression evaluation for initialization.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.IVariableCommand">
+            <summary>
+            Interface for commands that work with variables.
+            Used for variable declaration and assignment operations.
+            </summary>
+        </member>
+        <member name="P:BOOSEapp.IVariableCommand.VariableName">
+            <summary>
+            Gets the variable name associated with this command.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.IProgramObserver">
+            <summary>
+            Observer pattern implementation for program execution events.
+            Allows components to observe and react to program execution state changes.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.IProgramObserver.OnCommandStarted(System.String,System.Int32)">
+            <summary>
+            Called when a command starts execution.
+            </summary>
+            <param name="commandName">Name of the command being executed.</param>
+            <param name="lineNumber">Current line number in the program.</param>
+        </member>
+        <member name="M:BOOSEapp.IProgramObserver.OnCommandCompleted(System.String,System.Int32,System.Boolean)">
+            <summary>
+            Called when a command completes execution.
+            </summary>
+            <param name="commandName">Name of the command that completed.</param>
+            <param name="lineNumber">Current line number in the program.</param>
+            <param name="success">Whether the command executed successfully.</param>
+        </member>
+        <member name="M:BOOSEapp.IProgramObserver.OnError(System.Exception,System.Int32)">
+            <summary>
+            Called when an error occurs during program execution.
+            </summary>
+            <param name="error">The error that occurred.</param>
+            <param name="lineNumber">Line number where the error occurred.</param>
+        </member>
+        <member name="M:BOOSEapp.IProgramObserver.OnProgramStarted">
+            <summary>
+            Called when program execution starts.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.IProgramObserver.OnProgramEnded(System.Boolean)">
+            <summary>
+            Called when program execution ends.
+            </summary>
+            <param name="success">Whether the program completed successfully.</param>
+        </member>
+        <member name="T:BOOSEapp.ProgramExecutionSubject">
+            <summary>
+            Subject class that maintains observers and notifies them of program events.
+            Implements the Observer design pattern.
+            </summary>
+        </member>
+        <member name="P:BOOSEapp.ProgramExecutionSubject.Instance">
+            <summary>
+            Singleton instance of the program execution subject.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.Attach(BOOSEapp.IProgramObserver)">
+            <summary>
+            Adds an observer to be notified of program events.
+            </summary>
+            <param name="observer">The observer to add.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.Detach(BOOSEapp.IProgramObserver)">
+            <summary>
+            Removes an observer from notifications.
+            </summary>
+            <param name="observer">The observer to remove.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.SetCurrentLineNumber(System.Int32)">
+            <summary>
+            Sets the current line number for context in notifications.
+            </summary>
+            <param name="lineNumber">The current line number.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.NotifyCommandStarted(System.String)">
+            <summary>
+            Notifies observers that a command has started.
+            </summary>
+            <param name="commandName">Name of the command.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.NotifyCommandCompleted(System.String,System.Boolean)">
+            <summary>
+            Notifies observers that a command has completed.
+            </summary>
+            <param name="commandName">Name of the command.</param>
+            <param name="success">Whether execution was successful.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.NotifyError(System.Exception)">
+            <summary>
+            Notifies observers of an error.
+            </summary>
+            <param name="error">The error that occurred.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.NotifyProgramStarted">
+            <summary>
+            Notifies observers that program execution has started.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.NotifyProgramEnded(System.Boolean)">
+            <summary>
+            Notifies observers that program execution has ended.
+            </summary>
+            <param name="success">Whether the program completed successfully.</param>
+        </member>
+        <member name="M:BOOSEapp.ProgramExecutionSubject.ClearObservers">
+            <summary>
+            Clears all observers.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.ConsoleExecutionLogger">
+            <summary>
+            Concrete observer that logs program execution events to console.
+            Useful for debugging and tracing program flow.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Variables.Clear">
+            <summary>
+            Clears all variables from storage.
+            Useful for testing and resetting program state.
+            </summary>
+        </member>
+    </members>
+</doc>
